@@ -53,6 +53,18 @@ SSH access
 
 Python availability on the target node
 
+### Ansible Configuration Explanation
+
+The `ansible.cfg` file was customized to simplify execution and follow best practices:
+
+- `inventory`: Defines the default inventory file location to avoid repeated CLI flags.
+- `remote_user`: Ensures consistent SSH user usage across playbooks.
+- `private_key_file`: Specifies the SSH key used for secure authentication.
+- `roles_path`: Allows Ansible to locate reusable roles from the project root.
+- `host_key_checking = False`: Disabled to prevent interactive SSH prompts during automation runs.
+- `retry_files_enabled = False`: Disabled to avoid generating unnecessary retry files, keeping the project workspace clean and predictable.
+
+
 ### 💾 Backup Process
 
 Application data is stored in /opt/app-data
@@ -62,6 +74,7 @@ Backups are created as timestamped .tar.gz archives
 Backups are stored securely in /opt/backups
 
 The backup operation is implemented using the Ansible archive module to ensure consistency and reliability.
+
 
 ### 💥 Failure Simulation
 
