@@ -1,0 +1,7 @@
+---
+- name: Backup application files
+  hosts: linux_servers
+  become: true
+
+  roles:
+    - backup_restore

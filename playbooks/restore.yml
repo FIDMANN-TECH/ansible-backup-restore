@@ -1,0 +1,23 @@
+---
+- name: Restore application files from latest backup
+  hosts: linux_servers
+  become: true
+
+  tasks:
+    - name: Find backup archives on target
+      find:
+        paths: /opt/backups
+        patterns: "app-data-*.tar.gz"
+        file_type: file
+      register: backup_files
+
+    - name: Fail if no backup files are found
+      fail:
+        msg: "No backup archives found in /opt/backups"
+      when: backup_files.matched == 0
+
+    - name: Restore latest backup archive to /opt
+      unarchive:
+        src: "{{ (backup_files.files | sort(attribute='mtime'))[-1].path }}"
+        dest: /opt
+        remote_src: yes
